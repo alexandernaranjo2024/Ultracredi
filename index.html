@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ULTRACREDI- Equipos de tus marcas preferidas</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <h1></h1>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Buscar productos..." id="searchInput">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="header-actions">
+                    <div class="cart-icon" id="cartIcon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="navbar">
+                <ul class="nav-menu">
+                    <li><a href="#" class="active">Catálogo</a></li>
+                    <li class="dropdown">
+                        <a href="#">Categorías <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#" data-category="samsung">Samsung</a></li>
+                            <li><a href="#" data-category="oppo">Oppo</a></li>
+                            <li><a href="#" data-category="redmi">Redmi</a></li>
+                            <li><a href="#" data-category="motorola">Motorola</a></li>
+                            <li><a href="#" data-category="tecnomobile">TecnoMobile</a></li>
+                            <li><a href="#" data-category="infinix">Infinix</a></li>
+                            <li><a href="#" data-category="realme">Realme</a></li>
+                            <li><a href="#" data-category="honor">Honor</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>EQUIPOS DE TUS MARCAS PREFERIDAS PARA REPORTADOS</h2>
+            <p>NO PIERDAS LA OPORTUNIDAD DE TENER TU CELULAR NUEVO, FÁCIL CRÉDITO</p>
+        </div>
+    </section>
+
+    <!-- Filters and Sort -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters-row">
+                <div class="sort-options">
+                    <select id="sortSelect">
+                        <option value="popularity">Ordenar por popularidad</option>
+                        <option value="rating">Ordenar por calificación media</option>
+                        <option value="newest">Ordenar por las últimas</option>
+                        <option value="price-low">Ordenar por precio: bajo a alto</option>
+                        <option value="price-high">Ordenar por precio: alto a bajo</option>
+                    </select>
+                </div>
+                
+                <div class="view-options">
+                    <span>Ver como:</span>
+                    <div class="view-buttons">
+                        <button class="view-btn active" data-view="2"><i class="fas fa-th"></i></button>
+                        <button class="view-btn" data-view="3"><i class="fas fa-th"></i></button>
+                        <button class="view-btn" data-view="4"><i class="fas fa-th"></i></button>
+                        <button class="view-btn" data-view="list"><i class="fas fa-list"></i></button>
+                    </div>
+                </div>
+                
+                <div class="products-per-page">
+                    <select id="productsPerPage">
+                        <option value="16">16</option>
+                        <option value="24">24</option>
+                        <option value="36">36</option>
+                        <option value="all">Todos</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="price-filter">
+                <h4>Filtrar por Precio</h4>
+                <div class="price-range">
+                    <input type="range" id="priceRange" min="0" max="500000" value="500000">
+                    <div class="price-labels">
+                        <span>Precio mínimo: $<span id="minPrice">0</span></span>
+                        <span>Precio máximo: $<span id="maxPrice">500,000</span></span>
+                    </div>
+                    <button id="resetPrice">Reset</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <main class="main-content">
+        <div class="container">
+            <div class="products-grid" id="productsGrid">
+                <!-- Los productos se cargarán dinámicamente -->
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <!-- La paginación se generará dinámicamente -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Carrito de Compras</h3>
+            <button class="close-cart" id="closeCart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Los items del carrito se mostrarán aquí -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal: $<span id="cartSubtotal">0</span></span>
+            </div>
+            <button class="checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="contact-info">
+                    <h4>CONTÁCTO</h4>
+                    <p>Cr 94 # 4 - 41</p>
+                    <p>Melendez, Cali</p>
+                    <p>312 839 1753</p>
+                </div>
+                <div class="footer-bottom">
+                    <p>Copyright © 2024 UltraCredi. Desarrollado por: Tecnosoluciones Agencia</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Chat -->
+    <div class="whatsapp-chat">
+        <div class="chat-toggle" id="chatToggle">
+            <i class="fab fa-whatsapp"></i>
+        </div>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <h4>¿Necesitas ayuda?</h4>
+                <button class="close-chat" id="closeChat"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chat-content">
+                <p>Hola, ¿en qué puedo ayudarte?</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
